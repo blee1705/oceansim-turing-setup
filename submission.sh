@@ -9,7 +9,7 @@
 #
 # Usage:  sbatch submission.sh [script.py]     (defaults to oceansim_smoke_test.py)
 
-export OCEANSIM_DIR="${OCEANSIM_DIR:-/scratch/$USER/oceansim}"
+export OCEANSIM_DIR="${OCEANSIM_DIR:-$HOME/oceansim}"
 source "$OCEANSIM_DIR/.venv/bin/activate"
 
 # Keep Isaac Sim / Warp / shader caches off $HOME (a full home quota breaks Isaac Sim)
