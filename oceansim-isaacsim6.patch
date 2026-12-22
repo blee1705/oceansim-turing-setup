@@ -1,0 +1,19 @@
+diff --git a/isaacsim/oceansim/modules/SensorExample_python/ui_builder.py b/isaacsim/oceansim/modules/SensorExample_python/ui_builder.py
+index 4269a75..99aa17b 100644
+--- a/isaacsim/oceansim/modules/SensorExample_python/ui_builder.py
++++ b/isaacsim/oceansim/modules/SensorExample_python/ui_builder.py
+@@ -11,7 +11,13 @@ from isaacsim.core.prims import SingleGeometryPrim, SingleRigidPrim
+ from isaacsim.core.utils.extensions import get_extension_path
+ from isaacsim.core.utils.prims import get_prim_at_path
+ from isaacsim.core.utils.rotations import euler_angles_to_quat
+-from isaacsim.core.utils.semantics import add_update_semantics
++try:
++    from isaacsim.core.utils.semantics import add_update_semantics
++except ImportError:  # Isaac Sim 6.x removed it in favor of add_labels
++    from isaacsim.core.utils.semantics import add_labels
++
++    def add_update_semantics(prim, semantic_label, type_label="class", suffix=""):
++        add_labels(prim, labels=[semantic_label], instance_name=type_label)
+ from isaacsim.core.utils.stage import (
+     add_reference_to_stage,
+     create_new_stage,
