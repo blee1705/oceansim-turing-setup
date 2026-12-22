@@ -1,0 +1,12 @@
+*.out
+*.log
+
+*.bak
+*.bak2
+*.bak3
+
+*.zip
+
+.venv/
+__pycache__/
+*.pyc
